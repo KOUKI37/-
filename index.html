@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<h1>筋トレ記録</h1>
+<meta charset = "UTF-8">
+    </head>
+
+    <body>
+        <form action="/add" method="post">
+    <div>日付 : <input type="date" name = "date" placeholder="日付を入力" required></div>
+    <div>種目 : <input type="text"  name = "menu" placeholder="種目を入力" required></div>
+    <div>重量 : <input type="number"  name = "weight" placeholder="重量を入力" required></div>
+    <div>回数 : <input type="number"  name = "reps" placeholder="回数を入力" required></div>
+            <button type="submit">登録</button>
+            </form>
+       <h2>履歴</h2>
+        <ul>
+           {% for log in history %}
+          <li><div>{{log.date}}</div>
+                <div>{{log.menu}}</div>
+                <div>{{log.weight}}</div>
+                <div>{{log.reps}} </div>
+                </li> 
+                {% endfor %}</ul>
+    </body>
+</html>
